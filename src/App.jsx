@@ -25,6 +25,7 @@ import PieceArt from "./PieceArt.jsx";
 import PieceOptions from "./PieceOptions.jsx";
 import DioramaMap from "./DioramaMap.jsx";
 import PlaceSearch from "./PlaceSearch.jsx";
+import VisitedPrefectures from "./VisitedPrefectures.jsx";
 import { placementForCandidate } from "./lib/place-search.js";
 import {
   PIECES,
@@ -38,7 +39,7 @@ import {
   writePlaces,
 } from "./lib/diorama.js";
 import { getMemories, makeBackup } from "./lib/storage.js";
-import { prefectureFor } from "./lib/prefectures.js";
+import { prefectureFor, visitedPrefectures } from "./lib/prefectures.js";
 
 function Modal({ children, title, onClose }) {
   const ref = useRef(null);
@@ -212,9 +213,7 @@ export default function App() {
   const natureCount = places.filter(
     (p) => pieceFor(p.piece).category === "nature",
   ).length;
-  const visitedCount = new Set(
-    places.filter((p) => p.prefecture).map((p) => p.prefecture),
-  ).size;
+  const visited = visitedPrefectures(places);
   const unassignedCount = places.filter((p) => !p.prefecture).length;
   function close() {
     if (!lock.current) {
@@ -565,6 +564,7 @@ export default function App() {
               </div>
             </div>
           </div>
+          {ready && !fatal && <VisitedPrefectures visited={visited} />}
           <div className="world-card">
             <div className="world-toolbar">
               <div>
@@ -576,7 +576,7 @@ export default function App() {
               </div>
               <span className="placed-count">
                 <MapPin size={14} />
-                {visitedCount} / 47 都道府県
+                {visited.length} / 47 都道府県
               </span>
             </div>
             {fatal && (
