@@ -728,6 +728,125 @@ svg {
 .is-placing {
   background: #edf3e5;
 }
+.prefecture-journey {
+  margin-bottom: 20px;
+  padding: 18px 22px 0;
+  border: 1px solid #b5cdbd;
+  border-radius: 12px;
+  background: #edf5ee;
+  color: var(--green);
+}
+.prefecture-journey-overview {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.prefecture-journey-count {
+  flex-shrink: 0;
+}
+.prefecture-journey-count h2 {
+  font-size: 13px;
+  font-weight: 600;
+}
+.prefecture-journey-count p {
+  margin-top: 3px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.prefecture-journey-count strong {
+  font-size: 36px;
+  line-height: 1.25;
+  margin-right: 4px;
+}
+.prefecture-journey-progress {
+  flex: 1;
+  min-width: 0;
+}
+.prefecture-journey-progress p {
+  font-size: 12px;
+  font-weight: 600;
+}
+.prefecture-journey-progress progress {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  margin: 9px 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #d2e2d6;
+}
+.prefecture-journey-progress progress::-webkit-progress-bar {
+  background: #d2e2d6;
+}
+.prefecture-journey-progress progress::-webkit-progress-value {
+  background: var(--green);
+  border-radius: 8px;
+}
+.prefecture-journey-progress progress::-moz-progress-bar {
+  background: var(--green);
+  border-radius: 8px;
+}
+.prefecture-journey-progress small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.prefecture-journey-details {
+  border-top: 1px solid #c5d9cb;
+  margin-top: 14px;
+  font-size: 12px;
+}
+.prefecture-journey-details summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 12px 0;
+  touch-action: manipulation;
+}
+.prefecture-journey-details summary:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+.prefecture-journey-details ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 16px;
+}
+.prefecture-journey-details li {
+  border: 1px solid #b5cdbd;
+  border-radius: 6px;
+  background: #fff;
+  padding: 6px 10px;
+}
+.prefecture-journey-details > p {
+  padding-bottom: 16px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+@media (max-width: 600px) {
+  .prefecture-journey {
+    padding: 15px 16px 0;
+  }
+  .prefecture-journey-overview {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .prefecture-journey-count {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .prefecture-journey-count p {
+    margin: 0;
+  }
+}
 .journey-strip {
   display: flex;
   justify-content: space-between;

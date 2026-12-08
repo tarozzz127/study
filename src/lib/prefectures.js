@@ -40,6 +40,12 @@ const withBounds = (prefecture) => {
 // Keep the old illustration for validating v2 records; never rewrite their coordinates.
 const LEGACY_PREFECTURES = JAPAN_MAP.map(withBounds);
 export const PREFECTURES = GEOGRAPHIC_MAP.map(withBounds);
+
+// Derive progress from saved memories; legacy unassigned records stay uncounted.
+export function visitedPrefectures(places) {
+  const ids = new Set(places.map((place) => place.prefecture));
+  return PREFECTURES.filter((prefecture) => ids.has(prefecture.id));
+}
 export const projectLocation = ({ lon, lat }) => [
   (lon - 122) * 18,
   (46 - lat) * 22,
